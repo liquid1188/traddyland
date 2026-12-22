@@ -11,7 +11,7 @@ description: "The Traddyland reader community on Telegram is coming soon."
   <p class="kicker">Coming soon</p>
   <h1>The Traddyland community</h1>
   <p class="lede">A Telegram group where readers can talk with Lou and with each other about the book, the SSPX, and life after leaving. It is not open yet.</p>
-  <p>Leave your email below and you will hear when it opens. In the meantime, the <a href="/forum/">forum</a> is open for posts and comments.</p>
+  <p>{% if site.signupOpen %}Leave your email below and you will hear when it opens. {% endif %}In the meantime, the <a href="/forum/">forum</a> is open for posts and comments.</p>
 </div>
 {%- endif %}
 {% include "signup.njk" %}

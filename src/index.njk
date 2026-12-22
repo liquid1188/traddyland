@@ -13,7 +13,7 @@ description: "Traddyland is Lou Massett's memoir of growing up inside the Societ
       <p class="lede">{{ home.hero.lede }}</p>
       <div class="hero-actions">
         <a class="btn" href="{{ site.amazon }}">{{ home.hero.primary }}</a>
-        <a class="btn ghost" href="/book/#excerpt">{{ home.hero.secondary }}</a>
+        {% if site.signupOpen %}<a class="btn ghost" href="/book/#excerpt">{{ home.hero.secondary }}</a>{% else %}<a class="btn ghost" href="/book/">About the book</a>{% endif %}
       </div>
     </div>
     <a href="/book/"><img class="cover" src="/images/cover.jpg" alt="Traddyland: The Memoir of a Radical Traditional Catholic, by Louis Massett" width="982" height="1476"></a>

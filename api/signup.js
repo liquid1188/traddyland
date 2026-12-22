@@ -79,6 +79,8 @@ async function recordSubscriber(email) {
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).send("POST only");
+  // Switched off in Site settings (signupOpen): send nothing, record nothing.
+  if (!site.signupOpen) return res.status(410).send("Act I signup is closed.");
   const f = await parseBody(req);
   const go = (q) => { res.statusCode = 303; res.setHeader("Location", `${SITE}/act-one/${q || ""}`); res.end(); };
   if (f.website) return go(); // honeypot

@@ -4,6 +4,7 @@
   "authorFull": "Louis Massett",
   "url": "https://www.traddyland.com",
   "setupMode": false,
+  "signupOpen": false,
   "tagline": "A memoir of growing up inside the Society of St. Pius X, and what it took to leave.",
   "email": "louis@traddyland.com",
   "sendFrom": "louis@traddyland.com",
