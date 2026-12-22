@@ -239,19 +239,6 @@ collections:
   - name: settings
     label: Settings
     files:
-      - name: subscribers
-        label: Subscribers (Act I signups)
-        file: src/_data/subscribers.json
-        fields:
-          - name: subscribers
-            label: Subscribers
-            widget: list
-            allow_add: true
-            summary: "{{fields.email}} ({{fields.date}})"
-            fields:
-              - { name: email, label: Email }
-              - { name: date, label: Date, required: false }
-              - { name: source, label: Source, required: false }
       - name: site
         label: Site settings
         file: src/_data/site.json
@@ -287,7 +274,7 @@ collections:
               - { name: youtube, label: YouTube, required: false }
               - { name: tiktok, label: TikTok, required: false }
               - { name: linkedin, label: LinkedIn, required: false }
-          - { name: signupOpen, label: Act I signup open, widget: boolean, required: false, default: false, hint: "Off hides the Act I email form everywhere and stops the emails." }
+          - { name: signupOpen, label: Act I signup open, widget: boolean, required: false, default: false, hint: "Off hides the Act I email form everywhere and stops the emails. Readers confirm by email, and the list is emailed to you with each new reader." }
           - { name: telegram, label: Telegram group link, required: false, hint: "Paste the invite link (https://t.me/...). It appears on the Forum page, in the footer, and in the Act I email." }
           - { name: stripeDonate, label: Stripe donation link, required: false, hint: "Paste the Stripe Payment Link (https://donate.stripe.com/... or https://buy.stripe.com/...). The Donate button on the Support page uses it." }
           - { name: paypalDonate, label: PayPal donation link, required: false, hint: "Paste the PayPal donate link (https://www.paypal.com/donate/?hosted_button_id=...). The PayPal button on the Support page uses it." }

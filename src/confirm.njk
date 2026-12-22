@@ -1,0 +1,22 @@
+---
+layout: base.njk
+title: Confirm your email
+permalink: /confirm/
+eleventyExcludeFromCollections: true
+---
+<div class="wrap page-head">
+  <h1 id="c-head">Check your inbox.</h1>
+  <p class="lede" id="c-text">We sent you a short email with a link. Open it to confirm your address, and Lou will send you Act I. If it isn't there in a few minutes, look in your spam folder.</p>
+  <form id="c-form" action="{{ site.apiBase }}/api/confirm" method="POST" hidden><input type="hidden" name="k" id="c-key"><button class="btn" type="submit">Send me Act I</button></form>
+  <p id="c-back" hidden><a class="btn" href="/book/#excerpt">Try again</a></p>
+</div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),k=q.get("k"),e=q.get("error"),$=function(i){return document.getElementById(i)};
+  if(k){$("c-head").textContent="One last step.";$("c-text").textContent="Press the button to confirm your email. Lou will send Act I right away, and a short letter every few weeks.";$("c-key").value=k;$("c-form").hidden=false;
+    $("c-form").addEventListener("submit",function(){var b=this.querySelector("button");b.disabled=true;b.textContent="Sending\u2026"});}
+  else if(e){var t={email:["That address didn't look right.","Please check it and try again."],expired:["That link has expired.","Links work for 48 hours. Sign up again and we will send you a new one."],busy:["Sign-ups are full for today.","We limit them each day to keep out spam. Please try again tomorrow."]}[e]||["Something went wrong.","We could not send the email just now. Please try again in a little while."];
+    $("c-head").textContent=t[0];$("c-text").textContent=t[1];if(e!=="busy")$("c-back").hidden=false;}
+})();
+</script>
+<div style="height:4rem"></div>
